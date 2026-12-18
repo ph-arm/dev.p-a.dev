@@ -60,7 +60,16 @@ parcelRequire = function (e) {
     b["og:title"] = x ? x.content : "", b.session = i || localStorage.getItem("utterances-session") || "", document.head.insertAdjacentHTML("afterbegin", "<style>\n    .utterances {\n      position: relative;\n      box-sizing: border-box;\n      width: 100%;\n      max-width: 760px;\n      margin-left: auto;\n      margin-right: auto;\n    }\n    .utterances-frame {\n      color-scheme: light;\n      position: absolute;\n      left: 0;\n      right: 0;\n      width: 1px;\n      min-width: 100%;\n      max-width: 100%;\n      height: 100%;\n      border: 0;\n    }\n  </style>");
     var y = c.src.match(/^https:\/\/utteranc\.es|http:\/\/127.0.0.1:\d+/)[0],
         z = y + "/utterances.html";
-    c.insertAdjacentHTML("afterend", "<div class=\"utterances\">\n    <iframe class=\"utterances-frame\" title=\"Comments\" scrolling=\"no\" src=\"" + z + "?" + g(b) + "\" loading=\"lazy\"></iframe>\n  </div>");
+    var E = document.createElement("div");
+    E.className = "utterances";
+    var F = document.createElement("iframe");
+    F.className = "utterances-frame";
+    F.title = "Comments";
+    F.scrolling = "no";
+    F.loading = "lazy";
+    F.src = z + "?" + g(b);
+    E.appendChild(F);
+    c.insertAdjacentElement("afterend", E);
     var A = c.nextElementSibling;
     c.parentElement.removeChild(c), addEventListener("message", function (t) {
         if (t.origin === y) {
